@@ -6,6 +6,7 @@ Runtime portable de aplicaciones de escritorio PHP impulsado por **Rust**, **Tau
 > [Configuración de `config.json`](docs/configuration.md) ·
 > [API de construcción, atajos e IPC](docs/api-and-shortcuts.md) ·
 > [Servicios auxiliares (`services.example.json`)](docs/services.example.json) ·
+> [Traducciones (i18n)](docs/translations.md) ·
 > [Arquitectura SOLID](docs/architecture.md) ·
 > [Compilación y Releases](docs/releasing.md)
 
@@ -34,6 +35,7 @@ flowchart LR
 Consulta la documentación detallada en:
 - [docs/configuration.md](docs/configuration.md) — Referencia completa de `config.json` (app, ventana, servidor, PHP y servicios).
 - [docs/api-and-shortcuts.md](docs/api-and-shortcuts.md) — API de construcción, atajos de teclado (`window.shortcuts`), comandos IPC/Tauri y variables de entorno PHP.
+- [docs/translations.md](docs/translations.md) — Referencia completa de las 305 claves i18n y guía para contribuir con nuevos idiomas.
 - [docs/architecture.md](docs/architecture.md) — Arquitectura SOLID y ciclo de vida de procesos en Rust.
 - [docs/releasing.md](docs/releasing.md) — Guía de compilación portable, paquetes y GitHub Releases.
 - [docs/services.example.json](docs/services.example.json) — Ejemplo de servicios auxiliares (MariaDB / PostgreSQL).
