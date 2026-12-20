@@ -1,0 +1,69 @@
+{
+  "services": [
+    {
+      "name": "mariadb",
+      "preset": "mariadb",
+      "enabled": true,
+      "required": false,
+      "binary": "server/mariadb/bin/mariadbd",
+      "args": [
+        "--datadir=${BASE_DIR}/data/mariadb",
+        "--port=3307",
+        "--bind-address=127.0.0.1",
+        "--console"
+      ],
+      "shutdown_binary": "server/mariadb/bin/mysqladmin",
+      "shutdown_args": [
+        "--protocol=tcp",
+        "--host=127.0.0.1",
+        "--port=3307",
+        "-uroot",
+        "shutdown"
+      ],
+      "health_check_type": "tcp",
+      "health_check_host": "127.0.0.1",
+      "health_check_port": 3307,
+      "startup_timeout_ms": 15000,
+      "log_file": "${BASE_DIR}/logs/mariadb.log",
+      "env": {}
+    },
+    {
+      "name": "redis",
+      "preset": "redis",
+      "enabled": false,
+      "required": false,
+      "binary": "server/redis/redis-server",
+      "args": ["--port", "6379"],
+      "health_check_host": "127.0.0.1",
+      "health_check_port": 6379,
+      "startup_timeout_ms": 5000,
+      "env": {}
+    },
+    {
+      "name": "laravel-queue",
+      "preset": "queue_worker",
+      "enabled": false,
+      "required": false,
+      "binary": "server/frankenphp",
+      "args": ["php-cli", "${BASE_DIR}/www/artisan", "queue:work", "--tries=3"],
+      "working_dir": "${BASE_DIR}/www",
+      "health_check_type": "none",
+      "depends_on": ["mariadb", "redis"],
+      "log_file": "${BASE_DIR}/logs/queue.log",
+      "env": {}
+    },
+    {
+      "name": "postgresql",
+      "preset": "postgresql",
+      "enabled": false,
+      "required": false,
+      "binary": "server/postgres/bin/postgres",
+      "args": ["-D", "${BASE_DIR}/data/postgres", "-p", "54321", "-h", "127.0.0.1"],
+      "shutdown_binary": "server/postgres/bin/pg_ctl",
+      "shutdown_args": ["stop", "-D", "${BASE_DIR}/data/postgres", "-m", "fast"],
+      "health_check_port": 54321,
+      "startup_timeout_ms": 15000,
+      "env": {}
+    }
+  ]
+}

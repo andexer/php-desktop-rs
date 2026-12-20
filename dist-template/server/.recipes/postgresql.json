@@ -1,0 +1,30 @@
+{
+  "name": "postgresql",
+  "preset": "postgresql",
+  "description": "PostgreSQL portable",
+  "default_port": 5433,
+  "binary": "server/postgresql/bin/postgres",
+  "init_binary": "server/postgresql/bin/initdb",
+  "init_args": ["-D", "${BASE_DIR}/server/postgresql/data", "-U", "postgres", "--auth=trust"],
+  "args": ["-D", "${BASE_DIR}/server/postgresql/data", "-p", "5433", "-h", "127.0.0.1"],
+  "shutdown_binary": "server/postgresql/bin/pg_ctl",
+  "shutdown_args": ["stop", "-D", "${BASE_DIR}/server/postgresql/data", "-m", "fast"],
+  "health_check_type": "tcp",
+  "health_check_host": "127.0.0.1",
+  "startup_timeout_ms": 15000,
+  "extract_dir": "server/postgresql",
+  "download_hint": "https://github.com/theseus-rs/postgresql-binaries/releases",
+  "downloads": {
+    "linux_x86_64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/17.2.0/postgresql-17.2.0-x86_64-unknown-linux-gnu.tar.gz",
+    "linux_aarch64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/17.2.0/postgresql-17.2.0-aarch64-unknown-linux-gnu.tar.gz",
+    "windows_x86_64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/17.2.0/postgresql-17.2.0-x86_64-pc-windows-msvc.tar.gz",
+    "macos_aarch64": "https://github.com/theseus-rs/postgresql-binaries/releases/download/17.2.0/postgresql-17.2.0-aarch64-apple-darwin.tar.gz"
+  },
+  "php_env": {
+    "DB_CONNECTION": "pgsql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "5433",
+    "DB_DATABASE": "postgres",
+    "DB_USERNAME": "postgres"
+  }
+}

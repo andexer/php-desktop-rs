@@ -1,0 +1,58 @@
+# Rust / Tauri build artifacts
+/src-tauri/target/
+**/target/
+**/*.rs.bk
+
+# Heavy runtime binaries (download separately; GitHub rejects files > 100 MB)
+/server/frankenphp
+/server/frankenphp-*
+/dist-template/server/frankenphp
+/dist-template/server/frankenphp-*
+!/server/.gitkeep
+!/dist-template/server/.gitkeep
+
+# Release & packaging outputs (publish via GitHub Releases, do not commit)
+/release-portable/
+/dist-packages/
+*.deb
+*.rpm
+*.AppImage
+*.tar.gz
+*.zip
+*.dmg
+*.exe
+*.msi
+SHA256SUMS
+
+# Local runtime, caches & databases
+/.php-desktop-runtime/
+/.runtime-tmp/
+/www/storage/*
+!/www/storage/.gitkeep
+/dist-template/www/storage/*
+!/dist-template/www/storage/.gitkeep
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-journal
+
+# Logs & temporary files
+logs/
+*.log
+*.tmp
+*.bak
+*.sw?
+
+# Environment / local overrides
+.env
+.env.local
+.env.*.local
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

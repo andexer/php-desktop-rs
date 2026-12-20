@@ -1,0 +1,31 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capability for the main window",
+  "windows": ["main", "popup-*"],
+  "remote": {
+    "urls": [
+      "http://127.0.0.1:*/*",
+      "http://localhost:*/*"
+    ]
+  },
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:default",
+    "dialog:default",
+    "global-shortcut:default",
+    "allow-pick-file",
+    "allow-save-file",
+    "allow-get-app-paths",
+    "allow-get-services-status",
+    "allow-restart-server",
+    "allow-get-initial-deep-link",
+    "allow-execute-shortcut-action",
+    "allow-exec-runtime-shell",
+    "allow-get-runtime-logs",
+    "allow-clear-runtime-logs",
+    "allow-open-external-url",
+    "allow-open-subwindow"
+  ]
+}

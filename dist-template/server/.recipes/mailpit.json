@@ -1,0 +1,28 @@
+{
+  "name": "mailpit",
+  "preset": "mailpit",
+  "description": "Mailpit SMTP local para desarrollo",
+  "default_port": 1025,
+  "binary": "server/mailpit/bin/mailpit",
+  "init_binary": "",
+  "init_args": [],
+  "args": ["--smtp", "127.0.0.1:1025", "--listen", "127.0.0.1:8025"],
+  "shutdown_binary": "",
+  "shutdown_args": [],
+  "health_check_type": "tcp",
+  "health_check_host": "127.0.0.1",
+  "startup_timeout_ms": 5000,
+  "extract_dir": "server/mailpit/bin",
+  "download_hint": "https://github.com/axllent/mailpit/releases/latest",
+  "downloads": {
+    "linux_x86_64": "https://github.com/axllent/mailpit/releases/latest/download/mailpit-linux-amd64.tar.gz",
+    "linux_aarch64": "https://github.com/axllent/mailpit/releases/latest/download/mailpit-linux-arm64.tar.gz",
+    "windows_x86_64": "https://github.com/axllent/mailpit/releases/latest/download/mailpit-windows-amd64.zip",
+    "macos_aarch64": "https://github.com/axllent/mailpit/releases/latest/download/mailpit-darwin-arm64.tar.gz"
+  },
+  "php_env": {
+    "MAIL_MAILER": "smtp",
+    "MAIL_HOST": "127.0.0.1",
+    "MAIL_PORT": "1025"
+  }
+}

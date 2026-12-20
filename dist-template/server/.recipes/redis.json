@@ -1,0 +1,25 @@
+{
+  "name": "redis",
+  "preset": "redis",
+  "description": "Redis cache & queue broker portable",
+  "default_port": 6379,
+  "binary": "server/redis/bin/redis-server",
+  "init_binary": "",
+  "init_args": [],
+  "args": ["--port", "6379", "--bind", "127.0.0.1", "--dir", "${BASE_DIR}/server/redis/data"],
+  "shutdown_binary": "server/redis/bin/redis-cli",
+  "shutdown_args": ["-h", "127.0.0.1", "-p", "6379", "shutdown"],
+  "health_check_type": "tcp",
+  "health_check_host": "127.0.0.1",
+  "startup_timeout_ms": 6000,
+  "extract_dir": "server/redis",
+  "download_hint": "https://redis.io/downloads/",
+  "downloads": {
+    "linux_x86_64": "https://download.redis.io/redis-stable.tar.gz",
+    "windows_x86_64": "https://github.com/redis-windows/redis-windows/releases/latest/download/Redis-7.4.2-Windows-x64-msys2.zip"
+  },
+  "php_env": {
+    "REDIS_HOST": "127.0.0.1",
+    "REDIS_PORT": "6379"
+  }
+}

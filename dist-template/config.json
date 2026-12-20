@@ -1,0 +1,35 @@
+{
+  "app": {
+    "name": "PHP Desktop RS",
+    "id": "com.phpdesktop.app",
+    "version": "1.0.0",
+    "icon": "logo/logo.png",
+    "locale": "es",
+    "debug": false,
+    "single_instance": true
+  },
+  "window": {
+    "title": "PHP Desktop RS",
+    "size": [1280, 800],
+    "min_size": [800, 600],
+    "center": true,
+    "resizable": true,
+    "devtools": false,
+    "tray": false
+  },
+  "server": {
+    "listen": ["127.0.0.1", 0],
+    "root": "www/public",
+    "entry": "index.php",
+    "binary": "server/frankenphp",
+    "worker_mode": false
+  },
+  "php": {
+    "ini": {
+      "memory_limit": "256M",
+      "upload_max_filesize": "50M",
+      "post_max_size": "50M"
+    }
+  },
+  "services": {}
+}

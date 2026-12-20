@@ -1,0 +1,37 @@
+{
+  "name": "mysql",
+  "preset": "mysql",
+  "description": "MySQL Community Server portable",
+  "default_port": 3308,
+  "binary": "server/mysql/bin/mysqld",
+  "init_binary": "server/mysql/bin/mysqld",
+  "init_args": [
+    "--initialize-insecure",
+    "--basedir=${BASE_DIR}/server/mysql",
+    "--datadir=${BASE_DIR}/server/mysql/data"
+  ],
+  "args": [
+    "--basedir=${BASE_DIR}/server/mysql",
+    "--datadir=${BASE_DIR}/server/mysql/data",
+    "--port=3308",
+    "--bind-address=127.0.0.1"
+  ],
+  "shutdown_binary": "server/mysql/bin/mysqladmin",
+  "shutdown_args": ["--protocol=tcp", "--host=127.0.0.1", "--port=3308", "-uroot", "shutdown"],
+  "health_check_type": "tcp",
+  "health_check_host": "127.0.0.1",
+  "startup_timeout_ms": 15000,
+  "extract_dir": "server/mysql",
+  "download_hint": "https://dev.mysql.com/downloads/mysql/",
+  "downloads": {
+    "linux_x86_64": "https://downloads.mysql.com/archives/get/p/23/file/mysql-8.4.4-linux-glibc2.28-x86_64.tar.xz",
+    "windows_x86_64": "https://downloads.mysql.com/archives/get/p/23/file/mysql-8.4.4-winx64.zip"
+  },
+  "php_env": {
+    "DB_CONNECTION": "mysql",
+    "DB_HOST": "127.0.0.1",
+    "DB_PORT": "3308",
+    "DB_DATABASE": "app",
+    "DB_USERNAME": "root"
+  }
+}
