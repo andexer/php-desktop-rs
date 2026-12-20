@@ -2,6 +2,13 @@
 
 Runtime portable de aplicaciones de escritorio PHP impulsado por **Rust**, **Tauri v2** y **FrankenPHP**. La arquitectura SOLID corresponde al host nativo Rust; el contenido PHP es una aplicación de ejemplo reemplazable por el proyecto del usuario.
 
+> **Documentación rápida para desarrolladores:**
+> [Configuración de `config.json`](docs/configuration.md) ·
+> [API de construcción, atajos e IPC](docs/api-and-shortcuts.md) ·
+> [Servicios auxiliares (`services.example.json`)](docs/services.example.json) ·
+> [Arquitectura SOLID](docs/architecture.md) ·
+> [Compilación y Releases](docs/releasing.md)
+
 ## Características principales
 
 - **Servidor embebido FrankenPHP:** Arranque automático en puerto libre local (`127.0.0.1`), soporte para modo clásico o *worker*, token de sesión efímero y guardián PHP (`auto_prepend_file`) para impedir accesos externos no autorizados.
@@ -25,8 +32,9 @@ flowchart LR
 ```
 
 Consulta la documentación detallada en:
-- [docs/architecture.md](docs/architecture.md) — Arquitectura y ciclo de vida de procesos en Rust.
-- [docs/configuration.md](docs/configuration.md) — Referencia completa de `config.json`.
+- [docs/configuration.md](docs/configuration.md) — Referencia completa de `config.json` (app, ventana, servidor, PHP y servicios).
+- [docs/api-and-shortcuts.md](docs/api-and-shortcuts.md) — API de construcción, atajos de teclado (`window.shortcuts`), comandos IPC/Tauri y variables de entorno PHP.
+- [docs/architecture.md](docs/architecture.md) — Arquitectura SOLID y ciclo de vida de procesos en Rust.
 - [docs/releasing.md](docs/releasing.md) — Guía de compilación portable, paquetes y GitHub Releases.
 - [docs/services.example.json](docs/services.example.json) — Ejemplo de servicios auxiliares (MariaDB / PostgreSQL).
 
